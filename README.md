@@ -84,10 +84,14 @@ flowchart LR
 | 비주얼 | 25% | 색, 사진 톤, 레이아웃이 비주얼 아이덴티티와 맞는지 |
 
 - 빠진 축이 있으면 남은 가중치로 다시 나눕니다. 예를 들어 이미지가 없는 글은 톤과 메시지만으로 평가합니다.
-- 0~100 밖의 값은 잘라 내고 `score_adjusted`로 표시합니다.
-- 어떤 모델이 채점했는지(`scored_by`)를 점수와 함께 저장해, 나중에 모델별 편차를 추적할 수 있게 했습니다.
+- 0~100 밖의 값은 잘라 내고 `clamped: true`로 알려 줍니다.
 
-구현: [`lib/score-weights.js`](lib/score-weights.js), [`lib/report-scoring.js`](lib/report-scoring.js)
+**공개본과 운영판의 차이**
+- 공개본은 콘텐츠별 축 점수가 데이터(`data/brands/<id>.json`)에 미리 들어 있고, 서버가 그 값으로 종합 점수를 계산합니다. 별도의 채점 호출은 없습니다.
+- 리포트 하단에는 리포트 본문을 쓴 AI 경로(게이트웨이/로컬, 모델 이름)를 표시합니다.
+- 운영판은 AI가 콘텐츠마다 채점하고, 채점한 모델(`scored_by`)과 잘라 낸 값 표시(`score_adjusted`)를 점수와 함께 DB에 저장해 모델별 편차를 추적합니다. 이 저장 코드는 공개본에 넣지 않았습니다.
+
+구현: [`lib/score-weights.js`](lib/score-weights.js), [`lib/score-summary.js`](lib/score-summary.js), [`lib/report-scoring.js`](lib/report-scoring.js)
 
 ## 운영 서비스의 리포트 종류
 
@@ -109,8 +113,9 @@ flowchart LR
 → [`lib/prompt-loader.js`](lib/prompt-loader.js), [`skills/report-comprehensive.md`](skills/report-comprehensive.md)
 
 **모델 선택은 게이트웨이에 맡기고, 실패하면 로컬로 내려간다.**
-작업 종류와 입력 크기를 보고 게이트웨이가 모델(Claude, GLM, Gemini 등)을 고릅니다. 설정이 없거나 응답이 실패하면 이유(`fallbackReason`)를 남기고 로컬 실행기로 처리해서 리포트 생성이 멈추지 않습니다.
-→ [`lib/ai-gateway.js`](lib/ai-gateway.js)
+작업 종류와 입력 크기를 보고 게이트웨이가 모델(Claude, GLM, Gemini 등)을 고릅니다. 설정이 없거나, 응답이 실패하거나, HTTP 200이어도 본문이 리포트 형식(필수 키 7개)이 아니면 이유(`fallbackReason`)를 남기고 로컬 실행기로 처리해서 리포트 생성이 멈추지 않습니다.
+공개 데모는 방문자 요청으로 실제 모델 작업이 시작되지 않도록, `DEMO_ALLOW_GATEWAY=1`을 명시하지 않으면 게이트웨이 설정을 보지 않고 가짜 모델만 씁니다. 동시 생성은 3건으로 제한합니다.
+→ [`lib/ai-gateway.js`](lib/ai-gateway.js), [`server.js`](server.js), [`tests/server.test.js`](tests/server.test.js)(가짜 게이트웨이로 차단·깨진 응답 폴백·동시 생성 한도 재현)
 
 **오래 걸리는 생성은 SSE로 흘려보낸다.**
 리포트 한 건에 수십 초에서 수 분이 걸립니다. 진행 이벤트와 30초 간격 heartbeat를 보내서 프록시 타임아웃(Cloudflare 524 등)을 피하고, 화면에는 단계별 진행 상황을 보여 줍니다.
@@ -118,7 +123,9 @@ flowchart LR
 
 **AI가 쓴 HTML은 믿지 않는다.**
 - 모든 글자는 이스케이프하고, 색상 값은 hex 형식일 때만 CSS에 넣습니다.
-- 리포트 페이지에는 CSP를 걸어 앱 API로 요청을 보내지 못하게 막습니다(`connect-src 'none'`, `form-action 'none'`). COOP로 리포트가 연 앱 창도 조작하지 못하게 합니다.
+- 리포트 페이지의 CSP는 스크립트를 같은 출처 파일(`/js/report-controls.js`, PDF 버튼)만 허용하고, 인라인 스크립트·이벤트 핸들러·외부 스크립트를 막습니다. 리포트 안에서 앱 API로 요청이나 폼 전송도 못 합니다(`connect-src 'none'`, `form-action 'none'`).
+  - 운영판은 예전에 만든 리포트 약 200개가 인라인 스크립트와 CDN으로 화면을 그려서 그 둘을 허용합니다. 공개본에는 그 호환 사정이 없어 더 좁혔습니다.
+- 리포트는 앱에서 `rel="noopener"` 새 탭으로 열고, 리포트에 `Cross-Origin-Opener-Policy: same-origin`을 걸어 앱 창과 창 그룹을 분리합니다(앱 페이지와 COOP 값이 달라 같은 출처여도 분리됩니다).
 - 리포트 파일 경로는 요청 문자열이 아니라 등록된 브랜드 ID로만 만듭니다.
 - 브랜드 목록·상세 화면도 데이터를 `textContent`로만 넣습니다. 인테이크 대화나 게시물 발췌에 어떤 글자가 들어 있어도 HTML로 해석되지 않습니다.
 
@@ -137,7 +144,7 @@ flowchart LR
 | `lib/report-sse.js` | SSE 진행 이벤트·heartbeat | 운영 코드에서 함수 하나만 |
 | `lib/ai-gateway.js` | 모델 라우팅과 로컬 폴백 | 운영 코드에서 staging 차단 장치만 뺌 |
 | `lib/report-scoring.js` | 콘텐츠 점수, 채점 모델 기록 | 운영 코드에서 DB 저장 함수 뺌 |
-| `lib/report-html-policy.js` | 리포트 CSP·COOP 헤더 | 운영 코드에서 옛 리포트 호환 처리 뺌 |
+| `lib/report-html-policy.js` | 리포트 CSP·COOP 헤더 | 운영 정책에서 옛 리포트 호환 처리를 빼고 스크립트 허용 범위를 좁힘 |
 | `lib/render-report.js` | 종합 리포트 HTML 렌더러 | 공개본용으로 새로 작성(운영 리포트의 섹션 구성을 따름) |
 | `lib/score-summary.js`, `lib/prompt-loader.js`, `lib/mock-ai.js`, `lib/mock-image.js`, `lib/brand-store.js` | 점수 요약, 프롬프트 로더, 가짜 AI·이미지 생성기, 브랜드 데이터 읽기 | 공개본용으로 새로 작성 |
 | `public/images/portraits/<id>.webp` | 브랜드 포트레이트(800×1000 WebP) | `scripts/generate-portraits.sh`로 생성 |
@@ -155,9 +162,9 @@ flowchart LR
 - **Backend**: Node.js, Express, SQLite(better-sqlite3)
 - **AI**: Claude, GLM, Gemini(이미지 생성·비전 분석), 자체 AI 게이트웨이
 - **수집·테스트**: Playwright, Node test runner
-- **운영**: Ubuntu Linux, Nginx, Git worktree 기반 기능 브랜치, staging 검증 후 배포
+- **운영**: Ubuntu Linux, Cloudflare Tunnel, systemd, Git worktree 기반 기능 브랜치, staging 검증 후 배포
 
-## 운영 규모 (2026.03 ~ 2026.12 기준)
+## 운영 규모 (2026.03 시작 · 2026.12.01 기준 누적)
 
 - 1인 개발
 - 커밋 2,487개, 운영 배포 312회

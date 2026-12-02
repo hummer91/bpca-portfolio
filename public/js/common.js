@@ -32,6 +32,7 @@ export async function generateReport(id, onEvent) {
     method: 'POST',
     headers: { Accept: 'text/event-stream' },
   });
+  if (res.status === 429) throw new Error('지금 생성 요청이 많아요. 잠시 뒤 다시 시도해 주세요.');
   if (!res.ok || !res.body) throw new Error(`요청 실패 (${res.status})`);
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
   let buffer = '';

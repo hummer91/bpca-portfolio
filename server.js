@@ -32,10 +32,30 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const brands = loadBrands();
 const findBrand = id => brands.find(brand => brand.id === id);
 
-// BPCA_AI_GATEWAY_URL/TOKEN 이 있으면 게이트웨이가 모델을 고르고, 없거나 실패하면 로컬 실행기로 내려간다.
+// 동시에 돌 수 있는 리포트 생성 수. 공개 데모라 누가 버튼을 연달아 눌러도 서버가 버티게 한다.
+const MAX_CONCURRENT_REPORTS = Number(process.env.MAX_CONCURRENT_REPORTS) || 3;
+let runningReports = 0;
+
+const REPORT_KEYS = ['brand_definition', 'persona', 'archetype_match', 'manifesto', 'palette', 'consistency', 'strategy'];
+function isReportContent(content) {
+  return Boolean(content) && typeof content === 'object'
+    && REPORT_KEYS.every(key => content[key] != null)
+    && Array.isArray(content.persona) && Array.isArray(content.palette);
+}
+
+// 게이트웨이(BPCA_AI_GATEWAY_URL/TOKEN)가 모델을 고르고, 응답이 리포트 형식이 아니거나 실패하면 로컬 실행기로 내려간다.
+// 공개 데모는 방문자 요청으로 실제 모델 작업이 시작되면 안 되므로, DEMO_ALLOW_GATEWAY=1 을 명시하지 않으면
+// 게이트웨이 설정을 보지 않고 항상 로컬(가짜 모델)로 실행한다.
+const demoDeps = {
+  get env() { return process.env.DEMO_ALLOW_GATEWAY === '1' ? process.env : {}; },
+};
 const invokeReport = wrapInvoke(
   (prompt, opts) => mockInvoke(prompt, { brandId: opts.brandId, delayMs: opts.delayMs ?? 0 }),
-  { task: { kind: 'report.comprehensive', description: '종합 페르소나 진단 리포트', output: 'json' } },
+  {
+    task: { kind: 'report.comprehensive', description: '종합 페르소나 진단 리포트', output: 'json' },
+    validate: text => isReportContent(parseFencedOrObject(text)),
+  },
+  demoDeps,
 );
 
 const app = express();
@@ -60,13 +80,17 @@ app.get('/brands/:id', (req, res) => {
 app.post('/api/brands/:id/generate-report', async (req, res) => {
   const brand = findBrand(req.params.id);
   if (!brand) return res.status(404).json({ error: 'brand not found' });
+  if (runningReports >= MAX_CONCURRENT_REPORTS) return res.status(429).json({ error: 'busy' });
 
+  runningReports++;
   const stream = createReportSSE(req, res);
   try {
     await buildReport(brand, (step, message) => stream.send({ type: 'progress', step, message }), MOCK_AI_DELAY_MS);
     stream.end({ type: 'done', url: `/reports/${encodeURIComponent(brand.id)}` });
   } catch (error) {
     stream.end({ type: 'error', error: error.message });
+  } finally {
+    runningReports--;
   }
 });
 
@@ -82,7 +106,7 @@ async function buildReport(brand, progress = () => {}, delayMs = 0) {
   progress('ai', 'AI가 리포트 본문을 쓰고 있어요');
   const { text, scored_by } = await captureScoring(onAiMeta => invokeReport(prompt, { onAiMeta, brandId: brand.id, delayMs }));
   const content = parseFencedOrObject(text);
-  if (!content) throw new Error('AI 응답에서 JSON을 찾지 못했어요');
+  if (!isReportContent(content)) throw new Error('AI 응답이 리포트 형식이 아니에요');
 
   progress('image', '브랜드를 사람으로 그린 이미지를 만들고 있어요');
   const portraitSrc = content.visual?.image_prompt
