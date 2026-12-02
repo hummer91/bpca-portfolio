@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>꼬리별 간식공방 — 브랜드 페르소나 진단 리포트</title>
+<style>
+  :root { --accent: #26355A; --ink: #1f1f1f; --muted: #6b6b6b; --line: #e6e2da; --paper: #fbfaf7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; word-break: keep-all; overflow-wrap: anywhere; background: var(--paper); color: var(--ink); font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  .report { max-width: 960px; margin: 0 auto; padding: 56px 32px 80px; }
+  .demo-notice { margin: 0 0 28px; padding: 10px 14px; border: 1px dashed var(--accent); border-radius: 8px; color: var(--accent); font-size: 13px; font-weight: 600; }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 28px; margin-bottom: 16px; }
+  header .type { letter-spacing: .18em; font-size: 12px; color: var(--accent); font-weight: 700; margin: 0; }
+  header h1 { font-size: 40px; margin: 8px 0 4px; line-height: 1.2; }
+  header .one-liner { font-size: 18px; margin: 12px 0 4px; }
+  header .meta { color: var(--muted); font-size: 13px; margin: 0; }
+  .section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  .eyebrow { margin: 0; color: var(--accent); font-weight: 700; font-size: 13px; }
+  h2 { margin: 4px 0 20px; font-size: 26px; }
+  h3 { margin: 28px 0 12px; font-size: 17px; }
+  h4 { margin: 0 0 8px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid.two { grid-template-columns: repeat(2, 1fr); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; break-inside: avoid; }
+  .card h3 { margin: 2px 0 8px; }
+  .card p { margin: 0 0 8px; }
+  .card-en { font-size: 12px; color: var(--muted); letter-spacing: .04em; margin: 0; }
+  .evidence { font-size: 12.5px; color: var(--muted); }
+  .manifesto { margin: 0; padding: 28px 32px; background: var(--accent); color: #fff; border-radius: 12px; }
+  .manifesto .card-en { color: rgba(255,255,255,.75); }
+  .manifesto .headline { font-size: 26px; font-weight: 700; margin: 6px 0 10px; }
+  .visual { display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: start; }
+  .visual.no-portrait { grid-template-columns: 1fr; }
+  .portrait { margin: 0; }
+  .portrait img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+  .portrait figcaption { margin-top: 6px; font-size: 12px; color: var(--muted); }
+  .visual-text .lead { margin: 4px 0 14px; }
+  .moods { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+  .mood { padding: 3px 12px; border-radius: 99px; border: 1px solid var(--accent); color: var(--accent); font-size: 13px; }
+  .palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .swatch { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+  .swatch .chip { height: 72px; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 6px; }
+  .swatch span:last-child { color: var(--muted); }
+  .score-hero { display: grid; grid-template-columns: 180px 1fr; gap: 28px; align-items: center; margin-bottom: 18px; }
+  .score { font-size: 56px; font-weight: 800; line-height: 1; margin: 0; color: var(--accent); }
+  .grade { margin: 6px 0 0; font-weight: 600; }
+  .bar { display: grid; grid-template-columns: 150px 1fr 44px; align-items: center; gap: 12px; margin: 6px 0; }
+  .bar small { color: var(--muted); font-weight: 400; }
+  .bar-track { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar-fill { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+  .bar-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .strong { font-weight: 700; }
+  .lead { font-size: 17px; }
+  .plain { margin: 0; padding-left: 18px; }
+  .plain li { margin: 4px 0; }
+  dl { margin: 0; display: grid; grid-template-columns: 72px 1fr; gap: 4px 10px; font-size: 14px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+  .closing { margin-top: 28px; padding: 18px 22px; border-left: 3px solid var(--accent); background: #fff; }
+  footer { padding-top: 28px; color: var(--muted); font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .pdf-export-btn { padding: 12px 24px; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .pdf-export-btn:hover { background: var(--accent); }
+  @media (max-width: 720px) { .visual { grid-template-columns: 1fr; } .grid, .grid.two, .palette { grid-template-columns: 1fr 1fr; } .score-hero { grid-template-columns: 1fr; } .bar { grid-template-columns: 110px 1fr 40px; } }
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    body { background: #fff; font-size: 12.5px; }
+    .report { padding: 0; max-width: none; }
+    .pdf-export-btn { display: none; }
+    .section { break-inside: avoid-page; padding: 24px 0; }
+    .manifesto, .bar-track, .bar-fill, .swatch .chip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<main class="report">
+  <p class="demo-notice">가상의 브랜드와 샘플 데이터로 만든 데모 리포트입니다. 실제 고객 리포트가 아닙니다.</p>
+  <header>
+    <p class="type">BRAND PERSONA REPORT</p>
+    <h1>꼬리별 간식공방</h1>
+    <p class="one-liner">들어간 재료를 전부 보여 드리는 작은 간식 작업실</p>
+    <p class="meta">반려동물 수제 간식 · 분석일 2026-12-01 · 평가 콘텐츠 6건</p>
+  </header>
+  <section class="section"><p class="eyebrow">01</p><h2>브랜드 정의</h2><p class="lead">작업대 앞에서 재료를 하나씩 보여 주며 보호자에게 차근차근 설명하는, 꼼꼼하고 다정한 공방 주인</p></section>
+  <section class="section"><p class="eyebrow">02</p><h2>페르소나 6요소</h2><div class="grid">
+    <article class="card">
+      <p class="card-en">Core Personality</p>
+      <h3>핵심 성격</h3>
+      <p>꼼꼼하고 다정하다. 재료와 그램 수를 빠짐없이 적고, 보호자의 질문에는 길게 답한다.</p>
+      <p class="evidence">근거 · 미팅 녹음 &#39;꼼꼼한데… 다정한&#39;, 택배 상자의 손글씨 쪽지, 블로그 작업실 일지</p>
+    </article>
+    <article class="card">
+      <p class="card-en">Values</p>
+      <h3>가치관</h3>
+      <p>원재료 전부 공개, 조금씩 만들어 신선하게, 확인한 것만 말하는 정직함을 지킨다.</p>
+      <p class="evidence">근거 · 웹사이트 소개 페이지의 선언문. 효능을 단정하는 게시물 2건이 세 번째 가치와 충돌한다</p>
+    </article>
+    <article class="card">
+      <p class="card-en">Tone of Voice</p>
+      <h3>목소리 톤</h3>
+      <p>작업대 앞에서 설명하듯 다정한 존댓말. 아기어와 학술체는 모두 기준에서 벗어난다.</p>
+      <p class="evidence">근거 · 작업실 일지와 소개 페이지는 기준에 맞고, 인스타그램 2건은 아기어로, 블로그 원재료 리포트 1건은 학술체로 벗어남</p>
+    </article>
+    <article class="card">
+      <p class="card-en">Relational Archetype</p>
+      <h3>관계 아키타입</h3>
+      <p>가르치지 않고 재료를 하나씩 보여 주며 설명하는 동네 공방 주인.</p>
+      <p class="evidence">근거 · 미팅 녹음 &#39;작업대 앞에서 재료를 하나씩 보여 주면서&#39;, 보호자 DM에 재료 사진으로 답하는 방식</p>
+    </article>
+    <article class="card">
+      <p class="card-en">Human Traits</p>
+      <h3>인간적 특성</h3>
+      <p>꼼꼼함, 다정함, 솔직함.</p>
+      <p class="evidence">근거 · 손질 전후 무게를 함께 공개하는 작업실 일지, &#39;확인한 것만 말하고 싶다&#39;는 대표의 말</p>
+    </article>
+    <article class="card">
+      <p class="card-en">Visual Identity</p>
+      <h3>시각 아이덴티티</h3>
+      <p>남색 바탕의 노란 꼬리별, 베이지 크라프트 포장, 손글씨 라벨, 작업대 위 재료를 내려다본 사진.</p>
+      <p class="evidence">근거 · 인스타그램 재료 탑뷰 사진과 상품 상세 사진. 소개 페이지에는 이미지가 없음</p>
+    </article></div></section>
+  <section class="section"><p class="eyebrow">03</p><h2>아키타입 매칭</h2><div class="grid two">
+    <article class="card">
+      <p class="card-en">주 아키타입 · The Caregiver</p>
+      <h3>돌보는 사람</h3>
+      <div class="bar">
+    <span class="bar-label">매칭도</span>
+    <span class="bar-track"><span class="bar-fill" style="width:84%"></span></span>
+    <span class="bar-value">84</span>
+  </div>
+      <p>처음 먹는 아이는 작게 잘라 조금만 주라고 먼저 챙기고, 보호자의 질문에 길게 답한다</p>
+    </article>
+    <article class="card">
+      <p class="card-en">보조 아키타입 · The Creator</p>
+      <h3>창조자</h3>
+      <div class="bar">
+    <span class="bar-label">매칭도</span>
+    <span class="bar-track"><span class="bar-fill" style="width:71%"></span></span>
+    <span class="bar-value">71</span>
+  </div>
+      <p>작은 작업실에서 직접 굽고 말리는 과정을 무게와 온도까지 기록으로 보여 준다</p>
+    </article></div></section>
+  <section class="section"><p class="eyebrow">04</p><h2>브랜드 선언문</h2><blockquote class="manifesto">
+    <p class="card-en">보여 드리는 간식</p>
+    <p class="headline">들어간 건, 전부 보여 드릴게요.</p>
+    <p>작업대에 올린 재료와 그램 수를 숨기지 않고, 확인한 것만 말하겠습니다.</p>
+  </blockquote></section>
+  <section class="section"><p class="eyebrow">05</p><h2>비주얼 아이덴티티</h2>
+    <div class="visual">
+      
+    <figure class="portrait">
+      <img src="../../public/images/portraits/kkoribyeol.webp" alt="꼬리별 간식공방를 사람으로 그린 가상의 인물 일러스트" width="800" height="1000">
+      <figcaption>AI로 생성한 가상의 인물 일러스트</figcaption>
+    </figure>
+      <div class="visual-text">
+        <p class="card-en">사람으로 치면</p>
+        <p class="lead">30대 초반의 간식 공방 주인이다. 머리를 단정히 묶고 노란 별 핀을 꽂은 남색 작업 앞치마 차림으로, 크라프트 봉투에서 꺼낸 간식 하나를 보호자에게 보여 주듯 내민다. 발치에서는 작은 강아지가 올려다보고, 작업대에는 유리병에 담긴 원재료가 가지런히 놓여 있다.</p>
+        <div class="moods"><span class="mood">작업대</span><span class="mood">투명한 원재료</span><span class="mood">다정한 설명</span><span class="mood">크라프트</span></div>
+        <div class="palette">
+    <div class="swatch">
+      <span class="chip" style="background:#26355A"></span>
+      <strong>Night Navy</strong><span>Primary · #26355A</span>
+    </div>
+    <div class="swatch">
+      <span class="chip" style="background:#F2E8D5"></span>
+      <strong>Kraft Beige</strong><span>Background · #F2E8D5</span>
+    </div>
+    <div class="swatch">
+      <span class="chip" style="background:#E9B949"></span>
+      <strong>Tail Star Yellow</strong><span>Accent · #E9B949</span>
+    </div>
+    <div class="swatch">
+      <span class="chip" style="background:#3B2F2A"></span>
+      <strong>Cocoa Ink</strong><span>Text · #3B2F2A</span>
+    </div></div>
+      </div>
+    </div></section>
+  <section class="section"><p class="eyebrow">06</p><h2>일관성 진단</h2>
+    <div class="score-hero">
+      <div><p class="score">64.3</p><p class="grade">부분 개선 필요</p></div>
+      <div class="bars"><div class="bar">
+    <span class="bar-label">톤 <small>가중치 40%</small></span>
+    <span class="bar-track"><span class="bar-fill" style="width:60%"></span></span>
+    <span class="bar-value">60</span>
+  </div><div class="bar">
+    <span class="bar-label">메시지 <small>가중치 35%</small></span>
+    <span class="bar-track"><span class="bar-fill" style="width:66.2%"></span></span>
+    <span class="bar-value">66.2</span>
+  </div><div class="bar">
+    <span class="bar-label">비주얼 <small>가중치 25%</small></span>
+    <span class="bar-track"><span class="bar-fill" style="width:68.7%"></span></span>
+    <span class="bar-value">68.7</span>
+  </div></div>
+    </div>
+    <p>블로그 작업실 일지와 웹사이트 소개 페이지는 꼼꼼하고 다정한 페르소나를 잘 지킨다. 인스타그램의 아기어 말투와 블로그 원재료 리포트의 학술체가 양 끝으로 갈라져 톤 점수를 끌어내린다. 인스타그램 신제품 게시물과 상품 상세에는 효능을 단정하는 표현이 섞여 메시지 점수도 함께 낮아진다.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>채널</th><th>콘텐츠</th><th class="num">톤</th><th class="num">메시지</th><th class="num">비주얼</th><th class="num">종합</th><th>제안</th></tr></thead>
+      <tbody>
+    <tr>
+      <td>인스타그램</td>
+      <td>보리의 고구마 큐브 시식 후기</td>
+      <td class="num">44</td>
+      <td class="num">55</td>
+      <td class="num">70</td>
+      <td class="num strong">54.4</td>
+      <td>아기어는 사진 속 한 줄로 줄이고, 본문에 원재료와 함량을 한 줄 넣기</td>
+    </tr>
+    <tr>
+      <td>인스타그램</td>
+      <td>환절기 연어 트릿 출시</td>
+      <td class="num">40</td>
+      <td class="num">42</td>
+      <td class="num">66</td>
+      <td class="num strong">47.2</td>
+      <td>&#39;면역력 UP&#39; 같은 효능 단정 표현과 해시태그를 빼고, 원재료·건조 방식을 사실대로 소개</td>
+    </tr>
+    <tr>
+      <td>블로그</td>
+      <td>[원재료 리포트] 단호박 귀리 쿠키의 배합비 및 건조 공정</td>
+      <td class="num">48</td>
+      <td class="num">70</td>
+      <td class="num">52</td>
+      <td class="num strong">56.7</td>
+      <td>학술체를 보호자에게 말하듯 풀고, 수치는 본문 대신 표 하나로 정리</td>
+    </tr>
+    <tr>
+      <td>블로그</td>
+      <td>작업실 일지 — 이번 주 닭가슴살 육포</td>
+      <td class="num">84</td>
+      <td class="num">86</td>
+      <td class="num">78</td>
+      <td class="num strong">83.2</td>
+      <td>원재료 리포트 글도 이 일지 형식을 기준으로 다시 쓰기</td>
+    </tr>
+    <tr>
+      <td>웹사이트</td>
+      <td>브랜드 소개 페이지</td>
+      <td class="num">80</td>
+      <td class="num">84</td>
+      <td class="num">72</td>
+      <td class="num strong">79.4</td>
+      <td>글만 있는 페이지에 작업대 탑뷰 사진과 손글씨 라벨 이미지를 더하기</td>
+    </tr>
+    <tr>
+      <td>웹사이트</td>
+      <td>온라인 스토어 상품 상세 — 연어 큐브 트릿</td>
+      <td class="num">64</td>
+      <td class="num">60</td>
+      <td class="num">74</td>
+      <td class="num strong">65.1</td>
+      <td>템플릿에서 온 효능 문구를 지우고, 처음 급여 시 작게 잘라 반응을 보라는 안내로 바꾸기</td>
+    </tr></tbody>
+    </table></div></section>
+  <section class="section"><p class="eyebrow">07</p><h2>전략 제언</h2>
+    <p class="lead">원재료 공개라는 핵심 메시지와 비주얼은 분명하다. 채널마다 쓰는 사람이 달라 목소리가 아기어와 학술체로 갈라졌고, 다른 간식 계정과 상세페이지 템플릿의 문구를 참고하는 과정에서 효능 단정 표현이 들어온 것이 가장 큰 과제다.</p>
+    <h3>유지할 강점 (Keep)</h3>
+    <ul class="plain"><li><strong>작업실 일지형 원재료 공개</strong> — 손질 전후 무게, 건조 온도와 시간을 사진과 함께 남기는 일지를 주 1회 유지</li><li><strong>작업대 탑뷰 재료 사진</strong> — 재료를 줄 세워 위에서 찍는 구도를 촬영 기준으로 고정하고 상품 상세에도 같은 구도를 사용</li></ul>
+    <h3>개선 우선순위 (Improve)</h3>
+    <div class="grid two">
+      <article class="card">
+        <h4>인스타그램의 아기어 말투</h4>
+        <dl><dt>원인</dt><dd>반응을 얻으려고 반려동물 화자 말투를 본문 전체에 쓰고, 재료 정보가 빠진다</dd><dt>액션</dt><dd>보리 말투는 게시물당 한 줄 이하로 두고, 본문은 다정한 존댓말로 쓰며 원재료 한 줄을 반드시 넣는다</dd><dt>기대 효과</dt><dd>인스타그램 톤·메시지 점수 회복</dd></dl>
+      </article>
+      <article class="card">
+        <h4>블로그 원재료 리포트의 학술체</h4>
+        <dl><dt>원인</dt><dd>틀리면 안 된다는 부담으로 작업 기록과 자료의 문체를 그대로 옮긴다</dd><dt>액션</dt><dd>수치는 표 하나로 정리하고, 본문은 작업실 일지처럼 보호자에게 설명하듯 다시 쓴다</dd><dt>기대 효과</dt><dd>블로그 톤·비주얼 점수 개선</dd></dl>
+      </article>
+      <article class="card">
+        <h4>효능 단정 표현 — 표현 리스크</h4>
+        <dl><dt>원인</dt><dd>다른 간식 계정의 문구와 상세페이지 템플릿을 참고하면서 &#39;면역력 UP&#39;, &#39;피부·모질 개선&#39;, &#39;눈물 자국 완화&#39; 같은 표현이 들어왔다</dd><dt>액션</dt><dd>확인되지 않은 효능 단정 문구와 해시태그는 모두 뺀다. 원재료, 함량, 건조 방식, 처음 급여할 때의 주의처럼 확인한 사실만 남기고, 게시 전 금지 표현 목록으로 점검한다</dd><dt>기대 효과</dt><dd>표현 리스크를 없애고, &#39;확인한 것만 말한다&#39;는 가치와 메시지가 다시 맞물린다</dd></dl>
+      </article></div>
+    <h3>채널별 실행 가이드</h3>
+    <ul class="plain"><li><strong>인스타그램</strong> — 본문은 다정한 존댓말, 보리 말투는 한 줄 이하. 원재료 한 줄을 넣고 효능을 단정하는 문구와 해시태그는 쓰지 않는다</li><li><strong>블로그</strong> — 작업실 일지 형식을 원재료 글에도 적용. 수치는 표 하나로, 본문은 보호자에게 말하듯</li><li><strong>웹사이트</strong> — 상품 상세의 템플릿 효능 문구를 걷어 내고 원재료·함량·건조 방식·급여 안내만 남긴다. 소개 페이지에 작업실 사진을 더한다</li></ul>
+    <h3>액션 플랜</h3>
+    <div class="grid three">
+      <article class="card"><p class="card-en">1주</p><ul class="plain"><li>인스타그램 게시물과 상품 상세에서 효능 단정 표현을 찾아 삭제</li><li>게시 전 금지 표현 목록 1장 만들기</li></ul></article>
+      <article class="card"><p class="card-en">1개월</p><ul class="plain"><li>대표·직원 공용 말투 가이드를 만들고 게시 전 서로 읽어 주기</li><li>블로그 원재료 글 템플릿을 일지 형식으로 개편</li></ul></article>
+      <article class="card"><p class="card-en">3개월</p><ul class="plain"><li>채널별 톤 점수 재측정 후 비교</li></ul></article></div>
+    <p class="closing">재료를 숨기지 않는 브랜드입니다. 말도 재료처럼, 확인한 것만 다정하게 보여 드리면 됩니다.</p></section>
+  <footer>
+    <span>점수 = 톤 40% + 메시지 35% + 비주얼 25% (서버 계산) · AI 경로: sample</span>
+    <button class="pdf-export-btn" type="button">PDF 다운로드</button>
+  </footer>
+</main>
+<script src="../../public/js/report-controls.js" defer></script>
+</body>
+</html>

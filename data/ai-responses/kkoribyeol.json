@@ -1,0 +1,167 @@
+{
+  "brand_definition": {
+    "one_liner": "들어간 재료를 전부 보여 드리는 작은 간식 작업실",
+    "persona_concept": "작업대 앞에서 재료를 하나씩 보여 주며 보호자에게 차근차근 설명하는, 꼼꼼하고 다정한 공방 주인"
+  },
+  "persona": [
+    {
+      "key": "core_personality",
+      "title_ko": "핵심 성격",
+      "title_en": "Core Personality",
+      "summary": "꼼꼼하고 다정하다. 재료와 그램 수를 빠짐없이 적고, 보호자의 질문에는 길게 답한다.",
+      "evidence": "미팅 녹음 '꼼꼼한데… 다정한', 택배 상자의 손글씨 쪽지, 블로그 작업실 일지"
+    },
+    {
+      "key": "values",
+      "title_ko": "가치관",
+      "title_en": "Values",
+      "summary": "원재료 전부 공개, 조금씩 만들어 신선하게, 확인한 것만 말하는 정직함을 지킨다.",
+      "evidence": "웹사이트 소개 페이지의 선언문. 효능을 단정하는 게시물 2건이 세 번째 가치와 충돌한다"
+    },
+    {
+      "key": "tone_of_voice",
+      "title_ko": "목소리 톤",
+      "title_en": "Tone of Voice",
+      "summary": "작업대 앞에서 설명하듯 다정한 존댓말. 아기어와 학술체는 모두 기준에서 벗어난다.",
+      "evidence": "작업실 일지와 소개 페이지는 기준에 맞고, 인스타그램 2건은 아기어로, 블로그 원재료 리포트 1건은 학술체로 벗어남"
+    },
+    {
+      "key": "relational_archetype",
+      "title_ko": "관계 아키타입",
+      "title_en": "Relational Archetype",
+      "summary": "가르치지 않고 재료를 하나씩 보여 주며 설명하는 동네 공방 주인.",
+      "evidence": "미팅 녹음 '작업대 앞에서 재료를 하나씩 보여 주면서', 보호자 DM에 재료 사진으로 답하는 방식"
+    },
+    {
+      "key": "human_traits",
+      "title_ko": "인간적 특성",
+      "title_en": "Human Traits",
+      "summary": "꼼꼼함, 다정함, 솔직함.",
+      "evidence": "손질 전후 무게를 함께 공개하는 작업실 일지, '확인한 것만 말하고 싶다'는 대표의 말"
+    },
+    {
+      "key": "visual_identity",
+      "title_ko": "시각 아이덴티티",
+      "title_en": "Visual Identity",
+      "summary": "남색 바탕의 노란 꼬리별, 베이지 크라프트 포장, 손글씨 라벨, 작업대 위 재료를 내려다본 사진.",
+      "evidence": "인스타그램 재료 탑뷰 사진과 상품 상세 사진. 소개 페이지에는 이미지가 없음"
+    }
+  ],
+  "archetype_match": {
+    "primary": {
+      "key": "caregiver",
+      "label_ko": "돌보는 사람",
+      "label_en": "The Caregiver",
+      "score": 84,
+      "reason": "처음 먹는 아이는 작게 잘라 조금만 주라고 먼저 챙기고, 보호자의 질문에 길게 답한다"
+    },
+    "secondary": {
+      "key": "creator",
+      "label_ko": "창조자",
+      "label_en": "The Creator",
+      "score": 71,
+      "reason": "작은 작업실에서 직접 굽고 말리는 과정을 무게와 온도까지 기록으로 보여 준다"
+    }
+  },
+  "manifesto": {
+    "theme": "보여 드리는 간식",
+    "headline": "들어간 건, 전부 보여 드릴게요.",
+    "promise": "작업대에 올린 재료와 그램 수를 숨기지 않고, 확인한 것만 말하겠습니다."
+  },
+  "palette": [
+    {
+      "role": "Primary",
+      "name": "Night Navy",
+      "hex": "#26355A"
+    },
+    {
+      "role": "Background",
+      "name": "Kraft Beige",
+      "hex": "#F2E8D5"
+    },
+    {
+      "role": "Accent",
+      "name": "Tail Star Yellow",
+      "hex": "#E9B949"
+    },
+    {
+      "role": "Text",
+      "name": "Cocoa Ink",
+      "hex": "#3B2F2A"
+    }
+  ],
+  "consistency": {
+    "summary": "블로그 작업실 일지와 웹사이트 소개 페이지는 꼼꼼하고 다정한 페르소나를 잘 지킨다. 인스타그램의 아기어 말투와 블로그 원재료 리포트의 학술체가 양 끝으로 갈라져 톤 점수를 끌어내린다. 인스타그램 신제품 게시물과 상품 상세에는 효능을 단정하는 표현이 섞여 메시지 점수도 함께 낮아진다."
+  },
+  "strategy": {
+    "diagnosis": "원재료 공개라는 핵심 메시지와 비주얼은 분명하다. 채널마다 쓰는 사람이 달라 목소리가 아기어와 학술체로 갈라졌고, 다른 간식 계정과 상세페이지 템플릿의 문구를 참고하는 과정에서 효능 단정 표현이 들어온 것이 가장 큰 과제다.",
+    "keep": [
+      {
+        "title": "작업실 일지형 원재료 공개",
+        "how": "손질 전후 무게, 건조 온도와 시간을 사진과 함께 남기는 일지를 주 1회 유지"
+      },
+      {
+        "title": "작업대 탑뷰 재료 사진",
+        "how": "재료를 줄 세워 위에서 찍는 구도를 촬영 기준으로 고정하고 상품 상세에도 같은 구도를 사용"
+      }
+    ],
+    "improve": [
+      {
+        "issue": "인스타그램의 아기어 말투",
+        "cause": "반응을 얻으려고 반려동물 화자 말투를 본문 전체에 쓰고, 재료 정보가 빠진다",
+        "action": "보리 말투는 게시물당 한 줄 이하로 두고, 본문은 다정한 존댓말로 쓰며 원재료 한 줄을 반드시 넣는다",
+        "effect": "인스타그램 톤·메시지 점수 회복"
+      },
+      {
+        "issue": "블로그 원재료 리포트의 학술체",
+        "cause": "틀리면 안 된다는 부담으로 작업 기록과 자료의 문체를 그대로 옮긴다",
+        "action": "수치는 표 하나로 정리하고, 본문은 작업실 일지처럼 보호자에게 설명하듯 다시 쓴다",
+        "effect": "블로그 톤·비주얼 점수 개선"
+      },
+      {
+        "issue": "효능 단정 표현 — 표현 리스크",
+        "cause": "다른 간식 계정의 문구와 상세페이지 템플릿을 참고하면서 '면역력 UP', '피부·모질 개선', '눈물 자국 완화' 같은 표현이 들어왔다",
+        "action": "확인되지 않은 효능 단정 문구와 해시태그는 모두 뺀다. 원재료, 함량, 건조 방식, 처음 급여할 때의 주의처럼 확인한 사실만 남기고, 게시 전 금지 표현 목록으로 점검한다",
+        "effect": "표현 리스크를 없애고, '확인한 것만 말한다'는 가치와 메시지가 다시 맞물린다"
+      }
+    ],
+    "channels": [
+      {
+        "channel": "instagram",
+        "guide": "본문은 다정한 존댓말, 보리 말투는 한 줄 이하. 원재료 한 줄을 넣고 효능을 단정하는 문구와 해시태그는 쓰지 않는다"
+      },
+      {
+        "channel": "blog",
+        "guide": "작업실 일지 형식을 원재료 글에도 적용. 수치는 표 하나로, 본문은 보호자에게 말하듯"
+      },
+      {
+        "channel": "website",
+        "guide": "상품 상세의 템플릿 효능 문구를 걷어 내고 원재료·함량·건조 방식·급여 안내만 남긴다. 소개 페이지에 작업실 사진을 더한다"
+      }
+    ],
+    "action_plan": {
+      "week": [
+        "인스타그램 게시물과 상품 상세에서 효능 단정 표현을 찾아 삭제",
+        "게시 전 금지 표현 목록 1장 만들기"
+      ],
+      "month": [
+        "대표·직원 공용 말투 가이드를 만들고 게시 전 서로 읽어 주기",
+        "블로그 원재료 글 템플릿을 일지 형식으로 개편"
+      ],
+      "quarter": [
+        "채널별 톤 점수 재측정 후 비교"
+      ]
+    },
+    "closing": "재료를 숨기지 않는 브랜드입니다. 말도 재료처럼, 확인한 것만 다정하게 보여 드리면 됩니다."
+  },
+  "visual": {
+    "portrait_description": "30대 초반의 간식 공방 주인이다. 머리를 단정히 묶고 노란 별 핀을 꽂은 남색 작업 앞치마 차림으로, 크라프트 봉투에서 꺼낸 간식 하나를 보호자에게 보여 주듯 내민다. 발치에서는 작은 강아지가 올려다보고, 작업대에는 유리병에 담긴 원재료가 가지런히 놓여 있다.",
+    "mood_keywords": [
+      "작업대",
+      "투명한 원재료",
+      "다정한 설명",
+      "크라프트"
+    ],
+    "image_prompt": "A warm, meticulous pet-treat maker in her early 30s with hair neatly tied up, navy work apron with a small yellow star pin, holding out a single small treat from a kraft paper pouch as if explaining it, a small fluffy dog looking up at her, glass jars of raw ingredients neatly lined up on a workbench. Painterly editorial illustration with gouache and soft colored-pencil texture, gentle paper grain. Half-body portrait of a fictional person (not based on any real person), 4:5 vertical composition, calm uncluttered background that hints at their workplace. Use only this color palette: #26355A (Night Navy), #F2E8D5 (Kraft Beige), #E9B949 (Tail Star Yellow), #3B2F2A (Cocoa Ink). No text, no letters, no logos, no watermark."
+  }
+}

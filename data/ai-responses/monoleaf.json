@@ -1,0 +1,160 @@
+{
+  "brand_definition": {
+    "one_liner": "하루의 속도를 한 잔만큼 늦춰 주는 동네 찻집",
+    "persona_concept": "단골의 표정을 보고 오늘의 차를 골라 주는, 말수는 적지만 세심한 찻집 주인"
+  },
+  "persona": [
+    {
+      "key": "core_personality",
+      "title_ko": "핵심 성격",
+      "title_en": "Core Personality",
+      "summary": "차분하고 섬세하다. 먼저 나서기보다 관찰하고, 필요한 순간에만 정확히 말한다.",
+      "evidence": "인테이크 '차분하고 섬세한 큐레이터', 블로그 글의 낮은 톤"
+    },
+    {
+      "key": "values",
+      "title_ko": "가치관",
+      "title_en": "Values",
+      "summary": "느림, 산지와 계절에 대한 존중, 과하지 않은 친절을 지킨다.",
+      "evidence": "브랜드 소개 페이지의 선언문"
+    },
+    {
+      "key": "tone_of_voice",
+      "title_ko": "목소리 톤",
+      "title_en": "Tone of Voice",
+      "summary": "낮고 부드러운 존댓말. 문장은 짧게, 감탄사와 이모지는 아낀다.",
+      "evidence": "블로그 2건은 기준에 맞고, 이벤트 게시물 1건이 크게 벗어남"
+    },
+    {
+      "key": "relational_archetype",
+      "title_ko": "관계 아키타입",
+      "title_en": "Relational Archetype",
+      "summary": "고객을 가르치지 않고 곁에서 골라 주는 사람.",
+      "evidence": "\"오늘은 이 차가 어울릴 것 같아요\" 같은 추천 문장"
+    },
+    {
+      "key": "human_traits",
+      "title_ko": "인간적 특성",
+      "title_en": "Human Traits",
+      "summary": "관찰력, 절제, 따뜻한 무심함.",
+      "evidence": "계절 변화를 먼저 알아차리는 콘텐츠 주제 선정"
+    },
+    {
+      "key": "visual_identity",
+      "title_ko": "시각 아이덴티티",
+      "title_en": "Visual Identity",
+      "summary": "짙은 녹색과 크림색, 자연광, 넓은 여백.",
+      "evidence": "인스타그램 '오늘의 차' 시리즈"
+    }
+  ],
+  "archetype_match": {
+    "primary": {
+      "key": "sage",
+      "label_ko": "현자",
+      "label_en": "The Sage",
+      "score": 86,
+      "reason": "산지·계절·우리는 법을 차분히 설명하며 신뢰를 쌓는다"
+    },
+    "secondary": {
+      "key": "caregiver",
+      "label_ko": "돌보는 사람",
+      "label_en": "The Caregiver",
+      "score": 72,
+      "reason": "고객의 하루를 살피고 쉼을 권하는 말투"
+    }
+  },
+  "manifesto": {
+    "theme": "느린 한 잔",
+    "headline": "빨리 마시지 않아도 괜찮아요.",
+    "promise": "계절이 바뀔 때마다, 그 계절에 가장 맞는 한 잔을 먼저 골라 두겠습니다."
+  },
+  "palette": [
+    {
+      "role": "Primary",
+      "name": "Deep Leaf",
+      "hex": "#2F4F3A"
+    },
+    {
+      "role": "Background",
+      "name": "Oat Cream",
+      "hex": "#EFE8DA"
+    },
+    {
+      "role": "Accent",
+      "name": "Amber Brew",
+      "hex": "#C9A66B"
+    },
+    {
+      "role": "Text",
+      "name": "Charcoal",
+      "hex": "#262626"
+    }
+  ],
+  "consistency": {
+    "summary": "블로그와 웹사이트는 페르소나를 잘 지키고 있다. 인스타그램 이벤트성 게시물에서 톤이 크게 흔들리며 전체 점수를 끌어내린다."
+  },
+  "strategy": {
+    "diagnosis": "핵심 메시지와 비주얼은 단단하다. 판매·이벤트 콘텐츠에서만 목소리가 바뀌는 것이 가장 큰 과제다.",
+    "keep": [
+      {
+        "title": "계절·산지 이야기",
+        "how": "햇차 입고, 산지 소개 글을 월 2회 이상 유지"
+      },
+      {
+        "title": "여백 많은 자연광 사진",
+        "how": "촬영 가이드를 문서로 고정하고 외주 촬영에도 공유"
+      }
+    ],
+    "improve": [
+      {
+        "issue": "이벤트 게시물의 과장된 톤",
+        "cause": "판매 목표가 문장에 그대로 드러남",
+        "action": "'천천히 고르는 주말' 같은 경험 중심 문구로 재작성",
+        "effect": "인스타그램 톤 점수 +20 예상"
+      },
+      {
+        "issue": "상품 상세의 스펙 위주 서술",
+        "cause": "판매 템플릿을 그대로 사용",
+        "action": "상세 첫 줄에 마시는 장면을 묘사",
+        "effect": "웹사이트 메시지 점수 개선"
+      }
+    ],
+    "channels": [
+      {
+        "channel": "blog",
+        "guide": "지금 방식 유지. 할인·공지는 본문과 분리"
+      },
+      {
+        "channel": "instagram",
+        "guide": "느낌표와 이모지는 게시물당 1개 이하. 이벤트도 같은 목소리로"
+      },
+      {
+        "channel": "website",
+        "guide": "상품 상세 템플릿을 브랜드 톤으로 다시 작성"
+      }
+    ],
+    "action_plan": {
+      "week": [
+        "이벤트 게시물 문구 가이드 1장 만들기"
+      ],
+      "month": [
+        "상품 상세 템플릿 개편",
+        "촬영 가이드 문서화"
+      ],
+      "quarter": [
+        "채널별 톤 점수 재측정 후 비교"
+      ]
+    },
+    "closing": "이미 좋은 목소리를 가진 브랜드입니다. 바쁜 순간에도 그 목소리를 지키는 것, 그게 다음 단계입니다."
+  },
+  "visual": {
+    "portrait_description": "30대 후반의 찻집 주인이다. 짙은 녹색 리넨 앞치마를 두르고, 아침 창가에서 작은 찻잔을 두 손으로 든 채 손님 쪽을 조용히 바라본다. 먼저 말을 걸지는 않지만, 눈이 마주치면 오늘의 차를 건넬 준비가 되어 있다.",
+    "mood_keywords": [
+      "고요한 아침",
+      "여백",
+      "자연광",
+      "느린 한 잔"
+    ],
+    "image_prompt": "A calm tea house owner in her late 30s with a short bob, wearing a deep green linen apron over a cream shirt, holding a small ceramic teacup with both hands near a morning window, a quiet half-smile and attentive eyes, a few loose tea leaves on a wooden counter, lots of empty space. Painterly editorial illustration with gouache and soft colored-pencil texture, gentle paper grain. Half-body portrait of a fictional person (not based on any real person), 4:5 vertical composition, calm uncluttered background that hints at their workplace. Use only this color palette: #2F4F3A (Deep Leaf), #EFE8DA (Oat Cream), #C9A66B (Amber Brew), #262626 (Charcoal). No text, no letters, no logos, no watermark."
+  }
+}

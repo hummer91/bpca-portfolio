@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모노리프 티하우스 — 브랜드 페르소나 진단 리포트</title>
+<style>
+  :root { --accent: #2F4F3A; --ink: #1f1f1f; --muted: #6b6b6b; --line: #e6e2da; --paper: #fbfaf7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; word-break: keep-all; overflow-wrap: anywhere; background: var(--paper); color: var(--ink); font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  .report { max-width: 960px; margin: 0 auto; padding: 56px 32px 80px; }
+  .demo-notice { margin: 0 0 28px; padding: 10px 14px; border: 1px dashed var(--accent); border-radius: 8px; color: var(--accent); font-size: 13px; font-weight: 600; }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 28px; margin-bottom: 16px; }
+  header .type { letter-spacing: .18em; font-size: 12px; color: var(--accent); font-weight: 700; margin: 0; }
+  header h1 { font-size: 40px; margin: 8px 0 4px; line-height: 1.2; }
+  header .one-liner { font-size: 18px; margin: 12px 0 4px; }
+  header .meta { color: var(--muted); font-size: 13px; margin: 0; }
+  .section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  .eyebrow { margin: 0; color: var(--accent); font-weight: 700; font-size: 13px; }
+  h2 { margin: 4px 0 20px; font-size: 26px; }
+  h3 { margin: 28px 0 12px; font-size: 17px; }
+  h4 { margin: 0 0 8px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid.two { grid-template-columns: repeat(2, 1fr); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; break-inside: avoid; }
+  .card h3 { margin: 2px 0 8px; }
+  .card p { margin: 0 0 8px; }
+  .card-en { font-size: 12px; color: var(--muted); letter-spacing: .04em; margin: 0; }
+  .evidence { font-size: 12.5px; color: var(--muted); }
+  .manifesto { margin: 0; padding: 28px 32px; background: var(--accent); color: #fff; border-radius: 12px; }
+  .manifesto .card-en { color: rgba(255,255,255,.75); }
+  .manifesto .headline { font-size: 26px; font-weight: 700; margin: 6px 0 10px; }
+  .visual { display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: start; }
+  .visual.no-portrait { grid-template-columns: 1fr; }
+  .portrait { margin: 0; }
+  .portrait img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+  .portrait figcaption { margin-top: 6px; font-size: 12px; color: var(--muted); }
+  .visual-text .lead { margin: 4px 0 14px; }
+  .moods { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+  .mood { padding: 3px 12px; border-radius: 99px; border: 1px solid var(--accent); color: var(--accent); font-size: 13px; }
+  .palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .swatch { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+  .swatch .chip { height: 72px; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 6px; }
+  .swatch span:last-child { color: var(--muted); }
+  .score-hero { display: grid; grid-template-columns: 180px 1fr; gap: 28px; align-items: center; margin-bottom: 18px; }
+  .score { font-size: 56px; font-weight: 800; line-height: 1; margin: 0; color: var(--accent); }
+  .grade { margin: 6px 0 0; font-weight: 600; }
+  .bar { display: grid; grid-template-columns: 150px 1fr 44px; align-items: center; gap: 12px; margin: 6px 0; }
+  .bar small { color: var(--muted); font-weight: 400; }
+  .bar-track { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar-fill { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+  .bar-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .strong { font-weight: 700; }
+  .lead { font-size: 17px; }
+  .plain { margin: 0; padding-left: 18px; }
+  .plain li { margin: 4px 0; }
+  dl { margin: 0; display: grid; grid-template-columns: 72px 1fr; gap: 4px 10px; font-size: 14px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+  .closing { margin-top: 28px; padding: 18px 22px; border-left: 3px solid var(--accent); background: #fff; }
+  footer { padding-top: 28px; color: var(--muted); font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .pdf-export-btn { padding: 12px 24px; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .pdf-export-btn:hover { background: var(--accent); }
+  @media (max-width: 720px) { .visual { grid-template-columns: 1fr; } .grid, .grid.two, .palette { grid-template-columns: 1fr 1fr; } .score-hero { grid-template-columns: 1fr; } .bar { grid-template-columns: 110px 1fr 40px; } }
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    body { background: #fff; font-size: 12.5px; }
+    .report { padding: 0; max-width: none; }
+    .pdf-export-btn { display: none; }
+    .section { break-inside: avoid-page; padding: 24px 0; }
+    .manifesto, .bar-track, .bar-fill, .swatch .chip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<main class="report">
+  <p class="demo-notice">가상의 브랜드와 샘플 데이터로 만든 데모 리포트입니다. 실제 고객 리포트가 아닙니다.</p>
+  <header>
+    <p class="type">BRAND PERSONA REPORT</p>
+    <h1>모노리프 티하우스</h1>
+    <p class="one-liner">하루의 속도를 한 잔만큼 늦춰 주는 동네 찻집</p>
+    <p class="meta">카페·티 전문점 · 분석일 2026-12-01 · 평가 콘텐츠 6건</p>
+  </header>
+  <section class="section"><p class="eyebrow">01</p><h2>브랜드 정의</h2><p class="lead">단골의 표정을 보고 오늘의 차를 골라 주는, 말수는 적지만 세심한 찻집 주인</p></section>
+  <section class="section"><p class="eyebrow">02</p><h2>페르소나 6요소</h2><div class="grid">
+    <article class="card">
+      <p class="card-en">Core Personality</p>
+      <h3>핵심 성격</h3>
+      <p>차분하고 섬세하다. 먼저 나서기보다 관찰하고, 필요한 순간에만 정확히 말한다.</p>
+      <p class="evidence">근거 · 인테이크 &#39;차분하고 섬세한 큐레이터&#39;, 블로그 글의 낮은 톤</p>
+    </article>
+    <article class="card">
+      <p class="card-en">Values</p>
+      <h3>가치관</h3>
+      <p>느림, 산지와 계절에 대한 존중, 과하지 않은 친절을 지킨다.</p>
+      <p class="evidence">근거 · 브랜드 소개 페이지의 선언문</p>
+    </article>
+    <article class="card">
+      <p class="card-en">Tone of Voice</p>
+      <h3>목소리 톤</h3>
+      <p>낮고 부드러운 존댓말. 문장은 짧게, 감탄사와 이모지는 아낀다.</p>
+      <p class="evidence">근거 · 블로그 2건은 기준에 맞고, 이벤트 게시물 1건이 크게 벗어남</p>
+    </article>
+    <article class="card">
+      <p class="card-en">Relational Archetype</p>
+      <h3>관계 아키타입</h3>
+      <p>고객을 가르치지 않고 곁에서 골라 주는 사람.</p>
+      <p class="evidence">근거 · &quot;오늘은 이 차가 어울릴 것 같아요&quot; 같은 추천 문장</p>
+    </article>
+    <article class="card">
+      <p class="card-en">Human Traits</p>
+      <h3>인간적 특성</h3>
+      <p>관찰력, 절제, 따뜻한 무심함.</p>
+      <p class="evidence">근거 · 계절 변화를 먼저 알아차리는 콘텐츠 주제 선정</p>
+    </article>
+    <article class="card">
+      <p class="card-en">Visual Identity</p>
+      <h3>시각 아이덴티티</h3>
+      <p>짙은 녹색과 크림색, 자연광, 넓은 여백.</p>
+      <p class="evidence">근거 · 인스타그램 &#39;오늘의 차&#39; 시리즈</p>
+    </article></div></section>
+  <section class="section"><p class="eyebrow">03</p><h2>아키타입 매칭</h2><div class="grid two">
+    <article class="card">
+      <p class="card-en">주 아키타입 · The Sage</p>
+      <h3>현자</h3>
+      <div class="bar">
+    <span class="bar-label">매칭도</span>
+    <span class="bar-track"><span class="bar-fill" style="width:86%"></span></span>
+    <span class="bar-value">86</span>
+  </div>
+      <p>산지·계절·우리는 법을 차분히 설명하며 신뢰를 쌓는다</p>
+    </article>
+    <article class="card">
+      <p class="card-en">보조 아키타입 · The Caregiver</p>
+      <h3>돌보는 사람</h3>
+      <div class="bar">
+    <span class="bar-label">매칭도</span>
+    <span class="bar-track"><span class="bar-fill" style="width:72%"></span></span>
+    <span class="bar-value">72</span>
+  </div>
+      <p>고객의 하루를 살피고 쉼을 권하는 말투</p>
+    </article></div></section>
+  <section class="section"><p class="eyebrow">04</p><h2>브랜드 선언문</h2><blockquote class="manifesto">
+    <p class="card-en">느린 한 잔</p>
+    <p class="headline">빨리 마시지 않아도 괜찮아요.</p>
+    <p>계절이 바뀔 때마다, 그 계절에 가장 맞는 한 잔을 먼저 골라 두겠습니다.</p>
+  </blockquote></section>
+  <section class="section"><p class="eyebrow">05</p><h2>비주얼 아이덴티티</h2>
+    <div class="visual">
+      
+    <figure class="portrait">
+      <img src="../../public/images/portraits/monoleaf.webp" alt="모노리프 티하우스를 사람으로 그린 가상의 인물 일러스트" width="800" height="1000">
+      <figcaption>AI로 생성한 가상의 인물 일러스트</figcaption>
+    </figure>
+      <div class="visual-text">
+        <p class="card-en">사람으로 치면</p>
+        <p class="lead">30대 후반의 찻집 주인이다. 짙은 녹색 리넨 앞치마를 두르고, 아침 창가에서 작은 찻잔을 두 손으로 든 채 손님 쪽을 조용히 바라본다. 먼저 말을 걸지는 않지만, 눈이 마주치면 오늘의 차를 건넬 준비가 되어 있다.</p>
+        <div class="moods"><span class="mood">고요한 아침</span><span class="mood">여백</span><span class="mood">자연광</span><span class="mood">느린 한 잔</span></div>
+        <div class="palette">
+    <div class="swatch">
+      <span class="chip" style="background:#2F4F3A"></span>
+      <strong>Deep Leaf</strong><span>Primary · #2F4F3A</span>
+    </div>
+    <div class="swatch">
+      <span class="chip" style="background:#EFE8DA"></span>
+      <strong>Oat Cream</strong><span>Background · #EFE8DA</span>
+    </div>
+    <div class="swatch">
+      <span class="chip" style="background:#C9A66B"></span>
+      <strong>Amber Brew</strong><span>Accent · #C9A66B</span>
+    </div>
+    <div class="swatch">
+      <span class="chip" style="background:#262626"></span>
+      <strong>Charcoal</strong><span>Text · #262626</span>
+    </div></div>
+      </div>
+    </div></section>
+  <section class="section"><p class="eyebrow">06</p><h2>일관성 진단</h2>
+    <div class="score-hero">
+      <div><p class="score">77.3</p><p class="grade">대체로 일관적</p></div>
+      <div class="bars"><div class="bar">
+    <span class="bar-label">톤 <small>가중치 40%</small></span>
+    <span class="bar-track"><span class="bar-fill" style="width:77.7%"></span></span>
+    <span class="bar-value">77.7</span>
+  </div><div class="bar">
+    <span class="bar-label">메시지 <small>가중치 35%</small></span>
+    <span class="bar-track"><span class="bar-fill" style="width:76.7%"></span></span>
+    <span class="bar-value">76.7</span>
+  </div><div class="bar">
+    <span class="bar-label">비주얼 <small>가중치 25%</small></span>
+    <span class="bar-track"><span class="bar-fill" style="width:77.5%"></span></span>
+    <span class="bar-value">77.5</span>
+  </div></div>
+    </div>
+    <p>블로그와 웹사이트는 페르소나를 잘 지키고 있다. 인스타그램 이벤트성 게시물에서 톤이 크게 흔들리며 전체 점수를 끌어내린다.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>채널</th><th>콘텐츠</th><th class="num">톤</th><th class="num">메시지</th><th class="num">비주얼</th><th class="num">종합</th><th>제안</th></tr></thead>
+      <tbody>
+    <tr>
+      <td>블로그</td>
+      <td>봄 햇차 입고 소식과 우리는 법</td>
+      <td class="num">91</td>
+      <td class="num">88</td>
+      <td class="num">84</td>
+      <td class="num strong">88.2</td>
+      <td>마지막 문단의 할인 안내를 별도 공지로 분리</td>
+    </tr>
+    <tr>
+      <td>블로그</td>
+      <td>직장인을 위한 오후 3시 디카페인 블렌딩</td>
+      <td class="num">86</td>
+      <td class="num">82</td>
+      <td class="num">78</td>
+      <td class="num strong">82.6</td>
+      <td>대표 사진을 자연광 컷으로 교체</td>
+    </tr>
+    <tr>
+      <td>인스타그램</td>
+      <td>오늘의 차 — 우롱 한 잔</td>
+      <td class="num">79</td>
+      <td class="num">74</td>
+      <td class="num">90</td>
+      <td class="num strong">80.0</td>
+      <td>캡션의 느낌표 세 개를 줄이고 문장을 짧게</td>
+    </tr>
+    <tr>
+      <td>인스타그램</td>
+      <td>주말 한정 굿즈 이벤트!!</td>
+      <td class="num">52</td>
+      <td class="num">58</td>
+      <td class="num">61</td>
+      <td class="num strong">56.4</td>
+      <td>과장된 이벤트 톤 대신 &#39;천천히 고르는&#39; 경험으로 재구성</td>
+    </tr>
+    <tr>
+      <td>웹사이트</td>
+      <td>브랜드 소개 페이지</td>
+      <td class="num">88</td>
+      <td class="num">92</td>
+      <td class="num">80</td>
+      <td class="num strong">87.4</td>
+      <td>첫 화면 이미지를 매장 사진에서 찻잎 클로즈업으로</td>
+    </tr>
+    <tr>
+      <td>웹사이트</td>
+      <td>온라인 스토어 상품 상세</td>
+      <td class="num">70</td>
+      <td class="num">66</td>
+      <td class="num">72</td>
+      <td class="num strong">69.1</td>
+      <td>스펙 나열 앞에 마시는 장면 한 줄을 먼저</td>
+    </tr></tbody>
+    </table></div></section>
+  <section class="section"><p class="eyebrow">07</p><h2>전략 제언</h2>
+    <p class="lead">핵심 메시지와 비주얼은 단단하다. 판매·이벤트 콘텐츠에서만 목소리가 바뀌는 것이 가장 큰 과제다.</p>
+    <h3>유지할 강점 (Keep)</h3>
+    <ul class="plain"><li><strong>계절·산지 이야기</strong> — 햇차 입고, 산지 소개 글을 월 2회 이상 유지</li><li><strong>여백 많은 자연광 사진</strong> — 촬영 가이드를 문서로 고정하고 외주 촬영에도 공유</li></ul>
+    <h3>개선 우선순위 (Improve)</h3>
+    <div class="grid two">
+      <article class="card">
+        <h4>이벤트 게시물의 과장된 톤</h4>
+        <dl><dt>원인</dt><dd>판매 목표가 문장에 그대로 드러남</dd><dt>액션</dt><dd>&#39;천천히 고르는 주말&#39; 같은 경험 중심 문구로 재작성</dd><dt>기대 효과</dt><dd>인스타그램 톤 점수 +20 예상</dd></dl>
+      </article>
+      <article class="card">
+        <h4>상품 상세의 스펙 위주 서술</h4>
+        <dl><dt>원인</dt><dd>판매 템플릿을 그대로 사용</dd><dt>액션</dt><dd>상세 첫 줄에 마시는 장면을 묘사</dd><dt>기대 효과</dt><dd>웹사이트 메시지 점수 개선</dd></dl>
+      </article></div>
+    <h3>채널별 실행 가이드</h3>
+    <ul class="plain"><li><strong>블로그</strong> — 지금 방식 유지. 할인·공지는 본문과 분리</li><li><strong>인스타그램</strong> — 느낌표와 이모지는 게시물당 1개 이하. 이벤트도 같은 목소리로</li><li><strong>웹사이트</strong> — 상품 상세 템플릿을 브랜드 톤으로 다시 작성</li></ul>
+    <h3>액션 플랜</h3>
+    <div class="grid three">
+      <article class="card"><p class="card-en">1주</p><ul class="plain"><li>이벤트 게시물 문구 가이드 1장 만들기</li></ul></article>
+      <article class="card"><p class="card-en">1개월</p><ul class="plain"><li>상품 상세 템플릿 개편</li><li>촬영 가이드 문서화</li></ul></article>
+      <article class="card"><p class="card-en">3개월</p><ul class="plain"><li>채널별 톤 점수 재측정 후 비교</li></ul></article></div>
+    <p class="closing">이미 좋은 목소리를 가진 브랜드입니다. 바쁜 순간에도 그 목소리를 지키는 것, 그게 다음 단계입니다.</p></section>
+  <footer>
+    <span>점수 = 톤 40% + 메시지 35% + 비주얼 25% (서버 계산) · AI 경로: sample</span>
+    <button class="pdf-export-btn" type="button">PDF 다운로드</button>
+  </footer>
+</main>
+<script src="../../public/js/report-controls.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+{
+  "brand_definition": {
+    "one_liner": "고친 건 끝까지 책임지는 동네 자전거 정비소",
+    "persona_concept": "말은 짧지만 고장의 원인부터 찾아 정확히 고쳐 두는, 한 번 맡기면 같은 고장으로 다시 올 일이 없게 만드는 정비소 사장"
+  },
+  "persona": [
+    {
+      "key": "core_personality",
+      "title_ko": "핵심 성격",
+      "title_en": "Core Personality",
+      "summary": "말수는 적고 손은 정확하다. 꾸미는 말 없이 원인과 조치만 말한다.",
+      "evidence": "인테이크 '말 별로 없고. 대신 틀린 말은 안 해요', 대표가 직접 쓴 다섯 줄짜리 정비 기록"
+    },
+    {
+      "key": "values",
+      "title_ko": "가치관",
+      "title_en": "Values",
+      "summary": "고친 건 끝까지 책임지고, 필요 없는 수리는 권하지 않고, 부품보다 원인을 먼저 찾는다.",
+      "evidence": "뒷바퀴 소리 수리 사례, 인스타그램 게시물의 '홈이 남아 있으면 아직 안 갈아도 됩니다'"
+    },
+    {
+      "key": "tone_of_voice",
+      "title_ko": "목소리 톤",
+      "title_en": "Tone of Voice",
+      "summary": "짧고 건조한 평서문. 유행어와 느낌표, 과장을 쓰지 않는다.",
+      "evidence": "대표가 쓴 글 2건은 기준에 맞고, 대신 쓴 블로그 글 2건은 '역대급', 'ㄷㄷ', 느낌표 연발로 정반대에 있음"
+    },
+    {
+      "key": "relational_archetype",
+      "title_ko": "관계 아키타입",
+      "title_en": "Relational Archetype",
+      "summary": "맡긴 자전거를 말없이 고쳐 두고 원인을 한마디로 알려 주는 동네 정비소 사장.",
+      "evidence": "단골들의 평가 '같은 고장으로는 다시 안 온다'"
+    },
+    {
+      "key": "human_traits",
+      "title_ko": "인간적 특성",
+      "title_en": "Human Traits",
+      "summary": "무뚝뚝함, 정확함, 책임감.",
+      "evidence": "'손댄 데서 문제 생기면 언제 오든 다시 봐 준다'는 인테이크 답변"
+    },
+    {
+      "key": "visual_identity",
+      "title_ko": "시각 아이덴티티",
+      "title_en": "Visual Identity",
+      "summary": "남색 셔터와 작업복, 공구가 걸린 벽, 회색 작업대. 꾸미지 않은 작업 현장 그대로다.",
+      "evidence": "인테이크 답변. 인스타그램 사진은 각도와 조명이 매번 달라 이 장면이 아직 화면에 고정되지 않음"
+    }
+  ],
+  "archetype_match": {
+    "primary": {
+      "key": "everyman",
+      "label_ko": "보통 사람",
+      "label_en": "The Everyman",
+      "score": 82,
+      "reason": "잘난 척 없는 말투와 동네 단골 관계로 신뢰를 쌓는다. '그냥 잘 고친다'는 평가가 곧 브랜드다"
+    },
+    "secondary": {
+      "key": "caregiver",
+      "label_ko": "돌보는 사람",
+      "label_en": "The Caregiver",
+      "score": 74,
+      "reason": "손댄 수리는 언제 와도 다시 봐 주고, 필요 없는 지출은 막아 준다"
+    }
+  },
+  "manifesto": {
+    "theme": "끝까지 책임지는 수리",
+    "headline": "같은 고장으로 다시 오지 않게 고칩니다.",
+    "promise": "원인부터 찾고, 필요한 것만 고치고, 손댄 곳은 끝까지 책임지겠습니다."
+  },
+  "palette": [
+    {
+      "role": "Primary",
+      "name": "Shutter Navy",
+      "hex": "#1F2F4A"
+    },
+    {
+      "role": "Background",
+      "name": "Workbench Gray",
+      "hex": "#E7E5E0"
+    },
+    {
+      "role": "Accent",
+      "name": "Rust Orange",
+      "hex": "#B5562B"
+    },
+    {
+      "role": "Text",
+      "name": "Grease Black",
+      "hex": "#1C1C1C"
+    }
+  ],
+  "consistency": {
+    "summary": "대표가 직접 쓴 정비 기록과 브레이크 패드 게시물은 페르소나와 정확히 겹친다. 대신 쓴 블로그 글의 유행어와 과장 톤, 설명 없는 인스타그램 사진, 남의 글 공유만 남은 페이스북이 전체 점수를 끌어내린다. 실력과 원칙은 이미 갖춰져 있고, 그것을 온라인에 보여 주는 방식만 따로 움직이고 있다."
+  },
+  "strategy": {
+    "diagnosis": "브랜드의 원본 목소리는 이미 있다. 대표가 직접 쓴 짧은 정비 기록이 그것이다. 채널마다 글을 쓰는 사람과 방식이 달라 그 목소리가 온라인까지 닿지 않는 것이 가장 큰 과제다.",
+    "keep": [
+      {
+        "title": "다섯 줄 정비 기록",
+        "how": "증상·원인·조치·사후 안내 순서의 대표 글을 블로그 기본 형식으로 정하고 주 1회 올린다"
+      },
+      {
+        "title": "'안 갈아도 된다'고 말하는 정직함",
+        "how": "교체 기준을 보여 주는 전후 비교 게시물을 인스타그램에 월 2회 유지한다"
+      }
+    ],
+    "improve": [
+      {
+        "issue": "블로그 대필 글의 유행어·과장 톤",
+        "cause": "조카가 판매 글 말투로 대신 작성",
+        "action": "대표가 말로 불러 준 정비 내용을 조카가 받아 적는 방식으로 바꾸고, 유행어·느낌표 금지 목록 한 장을 함께 쓴다",
+        "effect": "블로그 톤 점수 +30 예상"
+      },
+      {
+        "issue": "설명 없는 인스타그램 사진",
+        "cause": "작업 중 손에 잡히는 대로 찍고, 캡션에 쓸 내용을 정해 두지 않음",
+        "action": "작업대 한 자리·한 각도로 촬영 위치를 고정하고, 캡션은 '무엇을, 왜' 한 줄로 쓴다",
+        "effect": "인스타그램 메시지·비주얼 점수 개선"
+      },
+      {
+        "issue": "방치된 페이스북",
+        "cause": "계정 비밀번호를 몰라 관리가 끊김",
+        "action": "계정 접근을 되찾은 뒤 블로그 정비 기록 요약만 올리거나, 운영하지 않는 채널로 정리한다",
+        "effect": "오래된 공유 글이 주는 '문 닫은 가게' 인상 제거"
+      }
+    ],
+    "channels": [
+      {
+        "channel": "blog",
+        "guide": "대표의 정비 기록을 기본 형식으로. 이벤트 글도 '봄에 자주 들어오는 고장' 같은 정비 정보로 쓴다"
+      },
+      {
+        "channel": "instagram",
+        "guide": "같은 자리·같은 각도·같은 조명. 캡션은 '무엇을, 왜' 한 줄, 느낌표 없이"
+      },
+      {
+        "channel": "facebook",
+        "guide": "접근을 되찾기 전까지 공유 중단. 되찾으면 블로그 정비 기록 요약만 올린다"
+      }
+    ],
+    "action_plan": {
+      "week": [
+        "페이스북 계정 접근 복구",
+        "블로그 금지 표현 목록 한 장 만들기"
+      ],
+      "month": [
+        "대표 구술·조카 정리 방식으로 정비 기록 4편 발행",
+        "인스타그램 촬영 자리와 조명 고정"
+      ],
+      "quarter": [
+        "채널별 톤 점수 재측정 후 비교"
+      ]
+    },
+    "closing": "실력은 이미 단골들이 증명했습니다. 가게 안에서 하던 말을 그대로 온라인에 옮기면 됩니다."
+  },
+  "visual": {
+    "portrait_description": "50대의 자전거 정비사다. 희끗한 짧은 머리에 기름 자국이 묻은 남색 작업복을 입고, 바퀴 하나와 스포크 렌치를 든 채 말없이 고개를 끄덕인다. 표정은 무뚝뚝하지만 눈빛은 단단하고, 뒤편 공구 벽과 남색 셔터가 오래 지켜 온 자리임을 보여 준다.",
+    "mood_keywords": [
+      "공구 벽",
+      "기름 냄새",
+      "정확한 손",
+      "말없는 신뢰"
+    ],
+    "image_prompt": "A taciturn bicycle mechanic in his 50s with short gray-streaked hair, navy work coverall with a few grease marks, holding a bicycle wheel and a spoke wrench, a slight nod, serious but kind eyes, a wall of neatly hung tools and a half-open navy roller shutter behind him, small rust-orange accents. Painterly editorial illustration with gouache and soft colored-pencil texture, gentle paper grain. Half-body portrait of a fictional person (not based on any real person), 4:5 vertical composition, calm uncluttered background that hints at their workplace. Use only this color palette: #1F2F4A (Shutter Navy), #E7E5E0 (Workbench Gray), #B5562B (Rust Orange), #1C1C1C (Grease Black). No text, no letters, no logos, no watermark."
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "brand_definition": {
+    "one_liner": "한 문장 앞에 오래 앉아 있어도 되는 작은 책방",
+    "persona_concept": "낯은 가리지만 책 이야기만 나오면 말이 길어지는, 취향이 분명한 책방지기"
+  },
+  "persona": [
+    {
+      "key": "core_personality",
+      "title_ko": "핵심 성격",
+      "title_en": "Core Personality",
+      "summary": "수줍지만 취향이 분명하다. 먼저 말을 걸지 않지만, 책 이야기가 시작되면 깊고 길게 말한다.",
+      "evidence": "인테이크 '낯을 많이 가리는데 좋아하는 건 확실한 사람', 독서 모임 후기의 섬세한 장면 묘사"
+    },
+    {
+      "key": "values",
+      "title_ko": "가치관",
+      "title_en": "Values",
+      "summary": "천천히 읽을 시간, 덜 알려진 작은 책에 대한 애정, 함께 있되 방해하지 않는 거리를 지킨다.",
+      "evidence": "베스트셀러 매대를 두지 않는 운영 원칙, 여섯 명 정원의 독서 모임"
+    },
+    {
+      "key": "tone_of_voice",
+      "title_ko": "목소리 톤",
+      "title_en": "Tone of Voice",
+      "summary": "조용한 존댓말에 비유는 한 번만 쓴다. 과장된 수식어와 느낌표는 쓰지 않는다.",
+      "evidence": "'이번 주의 한 문장'과 블로그 2건은 기준에 맞고, 신간 입고 게시물과 모임 공지가 크게 벗어남"
+    },
+    {
+      "key": "relational_archetype",
+      "title_ko": "관계 아키타입",
+      "title_en": "Relational Archetype",
+      "summary": "가르치지 않고 책 한 권을 조용히 건네는 사람.",
+      "evidence": "\"이것도 좋아하실 것 같아서요\" 하고 계산대에서 책을 내미는 습관"
+    },
+    {
+      "key": "human_traits",
+      "title_ko": "인간적 특성",
+      "title_en": "Human Traits",
+      "summary": "수줍음, 확고한 취향, 세심한 관찰.",
+      "evidence": "손님이 오래 머문 책장을 기억해 두는 습관, 큐레이션 글의 '언제 읽으면 좋은지' 설명"
+    },
+    {
+      "key": "visual_identity",
+      "title_ko": "시각 아이덴티티",
+      "title_en": "Visual Identity",
+      "summary": "먹색과 바랜 종이색, 오후의 사선 햇빛, 밑줄과 책 귀퉁이 클로즈업.",
+      "evidence": "인스타그램 '이번 주의 한 문장' 카드는 기준에 맞고, 모임 후기와 소개 페이지의 어두운 사진은 벗어남"
+    }
+  ],
+  "archetype_match": {
+    "primary": {
+      "key": "creator",
+      "label_ko": "창조자",
+      "label_en": "The Creator",
+      "score": 84,
+      "reason": "매주 한 문장을 골라 연재로 엮고, 큐레이션 자체를 하나의 작품처럼 다듬는다"
+    },
+    "secondary": {
+      "key": "lover",
+      "label_ko": "연인",
+      "label_en": "The Lover",
+      "score": 71,
+      "reason": "책과 문장에 대한 애정을 숨기지 않고, 손님과 조용한 친밀감을 쌓는다"
+    }
+  },
+  "manifesto": {
+    "theme": "이번 주의 한 문장",
+    "headline": "오늘은 한 문장만 읽고 가셔도 됩니다.",
+    "promise": "매주 한 권에서 한 문장을 골라, 창가 자리에 펼쳐 두겠습니다."
+  },
+  "palette": [
+    {
+      "role": "Primary",
+      "name": "Inkstone",
+      "hex": "#33353D"
+    },
+    {
+      "role": "Background",
+      "name": "Aged Paper",
+      "hex": "#F1EADB"
+    },
+    {
+      "role": "Accent",
+      "name": "Afternoon Amber",
+      "hex": "#C98F45"
+    },
+    {
+      "role": "Text",
+      "name": "Pencil Graphite",
+      "hex": "#2A2724"
+    }
+  ],
+  "consistency": {
+    "summary": "블로그와 '이번 주의 한 문장' 연재는 페르소나를 가장 잘 보여 준다. 출판사 보도자료를 그대로 옮긴 인스타그램 신간 게시물과 공문 양식의 홈페이지 모임 공지에서 목소리가 끊기며 전체 점수를 끌어내린다."
+  },
+  "strategy": {
+    "diagnosis": "큐레이터의 목소리는 이미 분명하다. 책을 직접 칭찬하거나 무언가를 알려야 하는 순간에만 빌려 온 문장으로 숨는 것이 가장 큰 과제다.",
+    "keep": [
+      {
+        "title": "'이번 주의 한 문장' 연재",
+        "how": "매주 월요일 발행을 유지하고, 문장을 고른 이유 한 줄을 고정 형식으로 덧붙인다"
+      },
+      {
+        "title": "독서 모임 후기의 장면 묘사",
+        "how": "모임마다 후기 1편을 블로그에 남기고, 다음 모집 글의 첫 문단으로 다시 쓴다"
+      }
+    ],
+    "improve": [
+      {
+        "issue": "보도자료를 그대로 옮긴 신간 게시물",
+        "cause": "자기 말로 책을 칭찬하는 것이 부끄러워 출판사 문구를 빌림",
+        "action": "신간도 '한 문장' 형식으로 쓴다. 밑줄 친 한 문장, 고른 이유 한 줄, 입고 정보 순서",
+        "effect": "인스타그램 톤 점수 회복, 신간과 연재의 목소리 통일"
+      },
+      {
+        "issue": "공문체 독서 모임 공지",
+        "cause": "홈페이지 개설 때 만든 공지 양식을 그대로 사용",
+        "action": "지난 모임의 한 장면으로 시작하고, 모집 정보는 아래 짧은 표로 분리",
+        "effect": "웹사이트 톤·메시지 점수 개선, 첫 참여의 문턱이 낮아짐"
+      },
+      {
+        "issue": "채널마다 다른 사진 기준",
+        "cause": "저녁 모임 사진과 소개 페이지 첫 화면을 실내 조명·밤 외관으로 촬영",
+        "action": "오후 창가 햇빛, 책 귀퉁이 클로즈업 기준을 한 장짜리 촬영 가이드로 정리",
+        "effect": "블로그·웹사이트 비주얼 점수 개선"
+      }
+    ],
+    "channels": [
+      {
+        "channel": "instagram",
+        "guide": "'한 문장' 카드 형식을 신간 게시물에도 적용. 출판사 문구는 한 줄 이하로 인용하고 출처를 밝힌다"
+      },
+      {
+        "channel": "blog",
+        "guide": "지금 방식 유지. 대표 이미지는 오후 햇빛 컷으로 통일"
+      },
+      {
+        "channel": "website",
+        "guide": "모임 공지를 초대 글 형식으로 다시 쓰고, 첫 화면 사진을 창가 사진으로 교체"
+      }
+    ],
+    "action_plan": {
+      "week": [
+        "신간 게시물 템플릿을 '한 문장' 형식으로 1장 만들기"
+      ],
+      "month": [
+        "독서 모임 공지 양식 다시 쓰기",
+        "촬영 가이드 정리 후 소개 페이지 첫 화면 사진 교체"
+      ],
+      "quarter": [
+        "채널별 톤 점수 재측정 후 비교",
+        "보도자료를 그대로 옮긴 게시물이 남아 있는지 점검"
+      ]
+    },
+    "closing": "이미 매주 한 문장으로 손님을 불러 모으는 책방입니다. 부끄러운 순간에도 그 목소리로 말하는 것, 그게 다음 장입니다."
+  },
+  "visual": {
+    "portrait_description": "20대 후반의 책방지기다. 둥근 안경에 먹색 카디건을 입고, 펼친 책을 가슴께에 안은 채 시선을 살짝 비낀다. 낯은 가리지만 책장 사이 오후 햇빛 속에서는 누구보다 편안해 보이고, 좋아하는 문장을 물으면 오래 이야기할 사람이다.",
+    "mood_keywords": [
+      "오후의 사선 햇빛",
+      "밑줄",
+      "바랜 종이",
+      "조용한 취향"
+    ],
+    "image_prompt": "A shy independent bookshop keeper in her late 20s with round glasses and an oversized ink-gray cardigan, holding an open book close to her chest, gaze softly turned aside, warm diagonal afternoon light falling across softly blurred bookshelves. Painterly editorial illustration with gouache and soft colored-pencil texture, gentle paper grain. Half-body portrait of a fictional person (not based on any real person), 4:5 vertical composition, calm uncluttered background that hints at their workplace. Use only this color palette: #33353D (Inkstone), #F1EADB (Aged Paper), #C98F45 (Afternoon Amber), #2A2724 (Pencil Graphite). No text, no letters, no logos, no watermark."
+  }
+}
